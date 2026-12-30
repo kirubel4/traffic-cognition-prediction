@@ -1,8 +1,10 @@
 # Traffic Congestion Prediction (DriveSafe-ML)
 
-End-to-end machine learning pipeline for hourly road-segment traffic congestion prediction (levels `1`–`5`, where `1` = free flow and `5` = severe congestion). Built to run within **free-tier Google Colab** (\~12–13 GiB RAM) using **split storage**: GitHub versions code, configs, tests, docs, and lightweight metadata, while Google Drive stores heavy datasets and trained model weights.
+This team project builds and evaluates a traffic congestion prediction model as part of a teacher-assigned pilot. The team trains experiments in Google Colab using available labeled traffic data and records the work here so that contributors and reviewers can follow and reproduce it. The current Chicago dataset uses hourly road-segment congestion levels `1`–`5` (`1` = free flow, `5` = severe congestion). Chicago results should not be assumed to represent the pilot area without validation.
 
-> **Current Scope:** ML-only. UI, API, and frontend dashboard components are intentionally out of scope for this version.
+The repository will keep the code and notebooks used for data ingestion, preprocessing, feature engineering, training, evaluation and inference, along with documentation and experiment results. A simple interface for testing model predictions is also planned. GitHub holds code and lightweight project records; Google Drive holds large datasets and trained model files.
+
+> **Status:** The repository structure and initial documentation are in place. Most code, configurations and tests are currently empty placeholders; the test interface and training pipeline still need to be added. Dataset figures below were provided in the initial documentation and have not been verified against the Drive files in this repository.
 
 ## Links & Storage
 
@@ -16,9 +18,11 @@ End-to-end machine learning pipeline for hourly road-segment traffic congestion 
   * **Evaluation results (`result/`):** https://drive.google.com/drive/folders/1w9eceMNq93jWi1KYe5pmZonuBhe1exdM
 * **Primary Dataset Source:** [Chicago Traffic Tracker – Historical Congestion Estimates by Segment (sxs8-h27x)](https://www.google.com/search?q=https%3A%2F%2Fdata.cityofchicago.org%2FTransportation%2FChicago-Traffic-Tracker-Historical-Congestion-Esti%2Fsxs8-h27x)
 
-> Before sharing this repository publicly, make sure `DriveSafe-ML/` in Google Drive is set to **Anyone with the link → Viewer** so collaborators can open the linked folders without hitting access prompts.
+> Share Drive folders with the team and teacher using the access settings appropriate for the data. Record artifact versions and links in the storage guide.
 
 ## Repository Structure
+
+The directories below show the intended purpose of the scaffold. Entries marked as notebooks or metadata in earlier documentation are not yet present in this checkout.
 
 ```text
 traffic-cognition-prediction/
@@ -39,18 +43,17 @@ traffic-cognition-prediction/
 │   ├── data_dictionary.md           # Column schemas, dtypes, splits, class balance
 │   ├── experiment_log.md            # Per-run metrics table (MAE, QWK, Macro F1)
 │   ├── storage_sync.md              # Drive manifest & naming conventions
-│   └── team/                        # 5-member ML lifecycle ownership docs
+│   └── progress/                    # Progress records organized by ML stage
 │      
 ├── evaluation/
 │   ├── metrics.py                   # MAE, QWK, Macro F1, off-by-one accuracy
 │   ├── slices.py                    # Rush-hour, weekend, and segment slices
 │   └── reports/                     # Small JSON/Markdown evaluation reports
+├── interface/                        # Planned model testing interface
 ├── models/
 │   ├── __init__.py
 │   └── registries/                  # Metadata JSON pointers to Drive .joblib files
-├── notebooks/
-│   ├── 01_chicago_download_and_aggregate_hourly.ipynb
-│   └── 02_chicago_clean_and_prepare.ipynb
+├── notebooks/                       # Colab notebooks to be added
 ├── results/
 │   └── figures/                     # Compact evaluation plots (PNG)
 ├── src/
@@ -103,27 +106,23 @@ See `docs/data_dictionary.md` for full column definitions and `docs/storage_sync
 | **Member 4** | Evaluation, Calibration & Error Analysis | `evaluation/`, `src/evaluation/`, `results/figures/`, `docs/experiment_log.md` | Metrics reports (MAE, QWK, Macro F1, class `4–5` recall) |
 | **Member 5** | Model Packaging & Deployment Prep | `src/inference/`, `models/registries/`, `tests/test_inference.py`, `.github/workflows/ci.yml`, `pyproject.toml` | Self-contained inference bundle + metadata JSON |
 
-## Quick Start (Free-Tier Google Colab)
+## Working in Google Colab
 
-1. Add a shortcut to `DriveSafe-ML` in your `My Drive` so it mounts at `/content/drive/MyDrive/DriveSafe-ML`.
-2. Skip `notebooks/01_chicago_download_and_aggregate_hourly.ipynb` unless you need to re-download the raw shards from `sxs8-h27x`.
-3. Run `notebooks/02_chicago_clean_and_prepare.ipynb` only if you change bin thresholds, splits, or lag features (writes `chicago_hourly_features.parquet` and `chicago_feature_meta.json`).
-4. Start a **fresh Colab session** for training (`notebooks/03_*`) so peak memory stays comfortably within \~12–13 GiB RAM, and always read `.parquet` instead of `.csv`.
+The training notebooks and runnable pipeline have not yet been added to this repository. When they are available, add setup and execution instructions here, including the Drive mount, dependency versions, inputs and output locations. Use a fresh Colab session for memory-intensive training and prefer Parquet over large CSV files where practical.
 
-## Status & Next Updates
+## Progress and next steps
 
-* \[x\] Raw Chicago `sxs8-h27x` 6-month pull & integrity check (525 shards, 0 bad files)
-* \[x\] Hourly aggregation (`4,584,813` rows)
-* \[x\] Leak-free feature table with chronological splits & calendar-hour lags (`3,828,394` rows)
-* \[x\] Split-storage GitHub & Google Drive layout
-* \[ \] Populate `docs/` & `docs/team/` files and commit cleared notebooks
-* \[ \] Train baseline vs. class-weighted models in `03_chicago_train_and_eval.ipynb`
-* \[ \] Log verified metrics in `docs/experiment_log.md` and `evaluation/reports/`
-* \[ \] Package final model bundle for inference handoff
+- Record each contribution, decision, issue and outcome in [the stage-by-stage progress records](docs/progress/README.md).
+- Add the actual ingestion, preprocessing, feature, training and evaluation code and cleared notebooks to Git.
+- Verify the documented Drive artifacts and dataset statistics, and record versions and links in [the storage guide](docs/storage_sync.md).
+- Record reproducible runs and metrics in [the experiment log](docs/experiment_log.md) as experiments are completed.
+- Build an inference path and a simple interface for testing predictions.
+
+The existing [architecture document](docs/architecture.md) describes an earlier ML-only scope; the planned test interface above is also part of the project.
 
 ## Rules to Remember
 
 * Never commit `.parquet`, `.csv`, `.csv.gz`, `.h5`, `.joblib`, `.pkl`, `.pt`, or `.onnx` files.
 * Always clear heavy notebook outputs before pushing `.ipynb` files.
 * Never pool metrics from different cities/datasets (e.g., Chicago, METR-LA, Sheger, simulated Addis) into a single score.
-* Follow `AGENTS.md` for leakage guards and free-tier Colab memory conventions.
+* Avoid data leakage: split chronologically and fit preprocessing statistics using training data only. Document Colab memory limits and dependencies for each run.
