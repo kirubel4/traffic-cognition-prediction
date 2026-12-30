@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drivesafe-ml"
+version = "0.1.0"
+description = "ML-only hourly road-segment traffic congestion prediction pipeline (Chicago sxs8-h27x)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "lightgbm>=4.6.0",
+    "scikit-learn>=1.6.1",
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "joblib>=1.3.0",
+    "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*", "evaluation*", "models*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v"

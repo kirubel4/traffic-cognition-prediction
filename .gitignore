@@ -1,0 +1,38 @@
+# Byte-compiled / Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments & local env files
+.venv/
+venv/
+.env
+*.egg-info/
+dist/
+build/
+
+# Heavy data & model artifacts live in Google Drive (DriveSafe-ML/)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/evaluation/*
+!data/evaluation/.gitkeep
+data/external/*
+!data/external/.gitkeep
+
+*.parquet
+*.feather
+*.csv
+*.joblib
+*.pkl
+*.model
+*.xgb
+
+# Notebooks checkpoints & OS noise
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

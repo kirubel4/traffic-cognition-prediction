@@ -1,0 +1,23 @@
+# DriveSafe-ML Data Collection & Hourly Preprocessing Configuration
+dataset:
+  name: chicago_traffic_tracker_historical
+  socrata_dataset_id: sxs8-h27x
+  date_start: "2023-03-08 00:00:00"
+  date_end: "2023-09-08 12:00:00"
+  n_raw_shards: 525
+  raw_row_count: 26231538
+  n_segments: 1047
+
+storage:
+  drive_root: /content/drive/MyDrive/DriveSafe-ML
+  raw_dir: /content/drive/MyDrive/DriveSafe-ML/data/raw
+  processed_dir: /content/drive/MyDrive/DriveSafe-ML/data/processed
+  hourly_parquet: /content/drive/MyDrive/DriveSafe-ML/data/processed/chicago_hourly.parquet
+  features_parquet: /content/drive/MyDrive/DriveSafe-ML/data/processed/chicago_hourly_features.parquet
+  feature_meta_json: /content/drive/MyDrive/DriveSafe-ML/data/processed/chicago_feature_meta.json
+
+preprocessing:
+  aggregation_freq: 1h
+  hourly_row_count: 4584813
+  hourly_null_speed_rate: 0.1650
+  preserve_null_speeds: true
