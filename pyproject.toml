@@ -18,6 +18,17 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+training = [
+    "lightgbm==4.6.0",
+    "scikit-learn==1.6.1",
+    "pandas==2.2.3",
+    "numpy>=2.0,<2.3",
+    "pyarrow>=14.0.0",
+]
+training-experiments = [
+    "xgboost==3.4.1",
+    "pyarrow>=14.0.0",
+]
 dev = [
     "pytest>=8.0.0",
 ]

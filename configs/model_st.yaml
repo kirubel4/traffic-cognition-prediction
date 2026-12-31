@@ -16,6 +16,25 @@ model:
   drive_model_path: /content/drive/MyDrive/DriveSafe-ML/model/20261230_chicago_lgbm_v3_native3_forecast.joblib
   drive_bundle_dir: /content/drive/MyDrive/DriveSafe-ML/model/bundles/v3_native3_forecast_v1
 
+# Settings transcribed from the native-3 champion notebook. Historical metrics
+# above describe the recorded Colab run; they are not acceptance thresholds.
+training:
+  early_stopping_rounds: 40
+  params:
+    objective: multiclass
+    num_class: 3
+    metric: multi_logloss
+    n_estimators: 700
+    learning_rate: 0.06
+    num_leaves: 95
+    min_child_samples: 60
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    n_jobs: -1
+    random_state: 42
+    verbose: -1
+
 operating_modes:
   default:
     multipliers: [1.0, 1.0, 1.0]
