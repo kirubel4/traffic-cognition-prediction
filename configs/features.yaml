@@ -1,0 +1,82 @@
+dataset_summary:
+  rows_saved: 3828394
+  n_segments: 1047
+  global_free_flow_train_p85: 30.0
+  lag_missing_rate:
+    lag_1h: 0.0453
+    lag_24h: 0.0357
+    lag_168h: 0.0574
+
+temporal_splits:
+  train_rows: 3136640
+  val_start: "2023-08-04 12:00:00"
+  val_rows: 293851
+  test_start: "2023-08-18 12:00:00"
+  test_rows: 397903
+
+labels:
+  five_state_counts:
+    train: {1: 1664023, 2: 1236567, 3: 213320, 4: 18173, 5: 4557}
+    val:   {1: 151843,  2: 118031,  3: 21786,  4: 1756,  5: 435}
+    test:  {1: 214007,  2: 150158,  3: 30157,  4: 2985,  5: 596}
+  native_3state_mapping:
+    0: "Open (5-state classes 1-2)"
+    1: "Busy (5-state class 3)"
+    2: "Jammed (5-state classes 4-5)"
+  native_3state_train_counts:
+    0: 2900590
+    1: 213320
+    2: 22730
+
+# Forbidden same-hour columns (nowcast-only, must NEVER enter forecast models)
+forbidden_nowcast_columns:
+  - message_count_sum
+  - bus_count_sum
+  - n_valid_10m
+  - speed_mean
+  - speed_median
+  - target
+  - label_5state
+  - label_3state
+
+# Rejected experimental feature (caused v4 overfitting via in-sample target encoding)
+rejected_features:
+  - seg_hour_jam_rate
+
+# Exact 35 past-only forecast features in model column order
+forecast_features_v3:
+  - seg_code
+  - hour
+  - dow
+  - is_weekend
+  - lag_1h
+  - lag_2h
+  - lag_3h
+  - lag_24h
+  - lag_168h
+  - roll_3h_mean
+  - roll_24h_mean
+  - seg_p85_train
+  - trend_1_2
+  - trend_1_3
+  - dev_from_24h
+  - dev_from_168h
+  - dev_from_roll3h
+  - dev_from_roll24h
+  - lag_1h_ratio
+  - roll_3h_ratio
+  - lag_168h_ratio
+  - road_vs_city_lag1h
+  - lag_1h_isna
+  - hour_sin
+  - hour_cos
+  - dow_sin
+  - dow_cos
+  - msg_cnt_lag1h
+  - bus_cnt_lag1h
+  - n_valid_lag1h
+  - city_lag1h_msg_sum
+  - city_lag1h_bus_sum
+  - city_lag1h_spd_mean
+  - city_lag1h_spd_std
+  - city_lag1h_slow_frac
