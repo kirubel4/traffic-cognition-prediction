@@ -1,0 +1,49 @@
+{
+  "bundle_name": "v3_native3_forecast_v1",
+  "drive_bundle_path": "DriveSafe-ML/model/bundles/v3_native3_forecast_v1",
+  "model_file": "model.joblib",
+  "model_size_mb": 6.28,
+  "n_features": 35,
+  "n_segments": 1047,
+  "library_versions": {
+    "lightgbm": "4.6.0",
+    "scikit_learn": "1.6.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3"
+  },
+  "operating_modes": {
+    "default": {
+      "multipliers": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "test_exact_per_100": 92.0,
+      "test_jammed_caught_per_100": 15.1,
+      "false_jam_per_100_normal": 0.1
+    },
+    "balance": {
+      "multipliers": [
+        1.0,
+        3.0,
+        6.0
+      ],
+      "test_exact_per_100": 90.6,
+      "test_busy_caught_per_100": 29.0,
+      "test_jammed_caught_per_100": 25.5,
+      "false_jam_per_100_normal": 0.4
+    },
+    "jam_alert": {
+      "multipliers": [
+        1.0,
+        1.5,
+        50.0
+      ],
+      "test_exact_per_100": 88.0,
+      "test_busy_caught_per_100": 7.2,
+      "test_jammed_caught_per_100": 60.6,
+      "false_jam_per_100_normal": 5.8
+    }
+  },
+  "created_utc": "2026-12-30T17:24:50.218264+00:00"
+}
