@@ -11,7 +11,7 @@
   - Attempted an experimental **`v4` LightGBM + XGBoost (`3.4.1`) ensemble** (`40` features with in-sample `seg_hour_jam_rate`), documented its overfitting failure, and logged every training error & fix in [`04_rejected_v4_ensemble_and_training_failures.md`](04_rejected_v4_ensemble_and_training_failures.md).
 - **Results (Selected Champion: `v3 Native-3`):**
   - **Dataset version:** `chicago_hourly_features.parquet` (`3,828,394` rows; `train`: `3,136,640`, `val`: `293,851`, `test`: `397,903`).
-  - **Pinned dependencies:** `lightgbm==4.6.0`, `scikit-learn==1.6.1`, `numpy==2.4.6`, `pandas==2.2.3`.
+  - **Reported Colab dependency versions (not independently verified):** `lightgbm==4.6.0`, `scikit-learn==1.6.1`, `numpy==2.4.6`, `pandas==2.2.3`.
   - **Best iteration:** **`325`** (early stopped with patience `40`).
   - **Validation log-loss:** **`0.239896`** (beat `v4` LightGBM `0.243217`, XGBoost `0.244721`, and blend `0.243150`).
   - **Runtime & memory:** **`933.3s`** (~15.5 min) on Colab CPU; peak RSS **`2,608.7 MB`**.
@@ -27,5 +27,12 @@
   - Repo files (ready to push): `configs/model_baseline.yaml`, `configs/model_st.yaml`, `src/training/train_lgbm_v3.py`
   - Upstream: [Stage 3](../03-feature-engineering/README.md) | Downstream: [Stage 5](../05-evaluation/README.md)
 - **Next steps:**
-  - Push Stage 4 configs, trainer module, and training notebooks (newer `24.3 KB` copy of `03d` only) to `main`.
+  - Stage 4 configs, trainer, notebooks and supporting records were imported and pushed; see the training runbook for the remaining reproducibility boundary.
   - Optionally archive/delete the older `19.0 KB` duplicate `03d` notebook in Drive.
+
+## 2026-12-31 — Training entry point and reproducibility checks
+
+- **Work:** Aligned trainer defaults with the native-3 notebook, aligned train/validation category encodings, added input validation, a prepared-feature training command and immutable run output records. Added training dependencies and focused tests.
+- **Details and upstream assignments:** [Training runbook and handoffs](05_training_runbook_and_handoffs.md).
+- **Limit:** No full Chicago rerun or Drive artifact verification has been performed. Earlier-stage implementation, evaluation, inference and interface files were not changed by this addition.
+- **Local checks:** Syntax, config/notebook parameter parity and whitespace checks passed. Runtime tests remain pending because dependency downloads timed out; see the runbook for the exact validation command.
