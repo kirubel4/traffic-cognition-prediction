@@ -1,0 +1,39 @@
+# DriveSafe-ML Baseline Models Configuration (Phase 5 & Phase 6)
+persistence:
+  name: persistence_copy_last_hour
+  test_exact_per_100: 54.9
+  test_within_1_per_100: 94.7
+  test_jams_caught_per_100: 20.9
+  test_mae: 0.5100
+  test_qwk: 0.2875
+
+hgb_unweighted_fast60d:
+  estimator: HistGradientBoostingClassifier
+  categorical_features: null  # Avoids cardinality 1045 > max_bins 255
+  class_weight: null
+  artifact_size_mb: 0.30
+  test_exact_per_100: 60.8
+  test_mae: 0.4336
+  test_qwk: 0.3159
+  test_c45_recall: 0.1717
+
+hgb_balanced_fast60d:
+  estimator: HistGradientBoostingClassifier
+  categorical_features: null
+  class_weight: balanced
+  artifact_size_mb: 1.11
+  test_exact_per_100: 51.6
+  test_mae: 0.6494
+  test_c45_recall: 0.6800
+
+lgbm_nowcast_14feat_full:
+  note: "Uses same-hour message_count_sum/bus_count_sum/n_valid_10m (nowcast only, not forecast)."
+  artifact_size_mb: 4.46
+  best_iteration: 201
+  tuned_multipliers: [1, 1, 2, 4, 2]
+  test_exact_per_100: 63.9
+  test_within_1_per_100: 96.9
+  test_jams_caught_per_100: 36.6
+  test_mae: 0.3961
+  test_qwk: 0.4599
+  test_macro_f1: 0.4284

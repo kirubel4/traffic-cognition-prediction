@@ -1,0 +1,46 @@
+# DriveSafe-ML Champion Model Configuration: v3 Native-3 Forecast
+model:
+  run_id: 20261230_chicago_lgbm_v3_native3_forecast
+  bundle_name: v3_native3_forecast_v1
+  algorithm: lightgbm
+  objective: multiclass
+  num_class: 3
+  n_features: 35
+  categorical_features: ["seg_code"]
+  best_iteration: 325
+  early_stopping_rounds: 40
+  valid_multi_logloss: 0.239896
+  train_runtime_sec: 933.29
+  peak_rss_mb: 2608.7
+  artifact_size_mb: 6.28
+  drive_model_path: /content/drive/MyDrive/DriveSafe-ML/model/20261230_chicago_lgbm_v3_native3_forecast.joblib
+  drive_bundle_dir: /content/drive/MyDrive/DriveSafe-ML/model/bundles/v3_native3_forecast_v1
+
+operating_modes:
+  default:
+    multipliers: [1.0, 1.0, 1.0]
+    test_exact_per_100: 92.0
+    test_open_caught_per_100: 99.4
+    test_busy_caught_per_100: 11.2
+    test_jammed_caught_per_100: 15.1
+    false_jam_per_100_normal: 0.1
+    qwk: 0.2482
+    macro_f1: 0.4613
+  balance:
+    multipliers: [1.0, 3.0, 6.0]
+    test_exact_per_100: 90.6
+    test_open_caught_per_100: 96.3
+    test_busy_caught_per_100: 29.0
+    test_jammed_caught_per_100: 25.5
+    false_jam_per_100_normal: 0.4
+    qwk: 0.3702
+    macro_f1: 0.5287
+  jam_alert:
+    multipliers: [1.0, 1.5, 50.0]
+    test_exact_per_100: 88.0
+    test_open_caught_per_100: 95.0
+    test_busy_caught_per_100: 7.2
+    test_jammed_caught_per_100: 60.6
+    false_jam_per_100_normal: 5.8
+    qwk: 0.2736
+    macro_f1: 0.4078
